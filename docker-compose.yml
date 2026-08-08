@@ -1,0 +1,20 @@
+version: "3.8"
+
+services:
+  app:
+    image: shopping-test:v5
+    ports:
+      - "5000:5000"
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: on-failure
+      update_config:
+        parallelism: 1
+        delay: 10s
+    secrets:
+      - rds_password
+
+secrets:
+  rds_password:
+    external: true
